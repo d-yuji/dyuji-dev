@@ -7,8 +7,352 @@
 &lt;h2 id="lt1-go-embedでwasm埋め込み"&gt;LT1 Go Embedでwasm埋め込み&lt;/h2&gt;
 &lt;script async class="docswell-embed" src="https://www.docswell.com/assets/libs/docswell-embed/docswell-embed.min.js" data-src="https://www.docswell.com/slide/KLV6VQ/embed" data-aspect="0.5625"&gt;&lt;/script&gt;&lt;div class="docswell-link"&gt;&lt;a href="https://www.docswell.com/s/7328957/KLV6VQ-2025-09-30-073314"&gt;Go Embedでwasm埋め込み by @7328957&lt;/a&gt;&lt;/div&gt;
 &lt;ul&gt;
-&lt;li&gt;
-&lt;p&gt;竹田さん&lt;/p&gt;
+&lt;li&gt;竹田さん&lt;/li&gt;
+&lt;li&gt;株式会社ラクス
+&lt;ul&gt;
+&lt;li&gt;今回のテーマは仕事関係ない話&lt;/li&gt;
+&lt;/ul&gt;
 &lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;株式会社ラクス&lt;/p&gt;</description></item></channel></rss>
+&lt;li&gt;go embed
+&lt;ul&gt;
+&lt;li&gt;いろんなファイルを埋め込み可能にするパッケージ
+&lt;ul&gt;
+&lt;li&gt;テキストファイル、バイナリファイルなど&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;ファイルにコメント&lt;/li&gt;
+&lt;li&gt;ファイルの埋め込みはコンパイル時に実行
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://future-architect.github.io/articles/20210208/"&gt;参考&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;wasmはどう埋め込むか？
+&lt;ul&gt;
+&lt;li&gt;他の同様にファイルの中にコメント&lt;/li&gt;
+&lt;li&gt;[]byteの変数として読み込む&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;goで作ったわけではないwasmでも呼び出せる&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;goroutineで呼び出しもできる&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;wasm埋め込みのメリット
+&lt;ul&gt;
+&lt;li&gt;Goバイナリで完結&lt;/li&gt;
+&lt;li&gt;wasmランタイムも埋め込める&lt;/li&gt;
+&lt;li&gt;ビルド時に埋め込めるので安全&lt;/li&gt;
+&lt;li&gt;ライブラリとして意識せずに使える&lt;/li&gt;
+&lt;li&gt;goの機能も使える&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="qa"&gt;Q&amp;amp;A&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Q. ユースケースはどんなものがあるか？ wasmにコンパイルできれば、goで任意のコードが呼び出せるか？&lt;/li&gt;
+&lt;li&gt;A. cgoでなくwasmでインポートできるとか、任意のコードは呼び出せると思う&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="lt2-goクイズ"&gt;LT2 Goクイズ&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;jumpaku&lt;/li&gt;
+&lt;li&gt;クイズ5問&lt;/li&gt;
+&lt;li&gt;選択肢式&lt;/li&gt;
+&lt;li&gt;Q1 実行時エラーマップのキーがないとこ？
+&lt;ul&gt;
+&lt;li&gt;A コンパイルエラー。mapに対する添字アクセスはアドレッサブルでない&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Q2 実行時エラーnil pointer？
+&lt;ul&gt;
+&lt;li&gt;A Xを出力。メソッド内tを参照しないためnil pointerは発生しない&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Q3 実行時エラーnil pointer
+&lt;ul&gt;
+&lt;li&gt;A 実行時エラー。値のデリファレンス時にエラー&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Q4 X出力。
+&lt;ul&gt;
+&lt;li&gt;A Xを出力tはアドレッサブル&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Q5 X出力
+&lt;ul&gt;
+&lt;li&gt;A コンパイルエラー。コンポジットリテラルはアドレッサブルでない&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;振る舞いに注意
+&lt;ul&gt;
+&lt;li&gt;ポインタ、レシーバ&lt;/li&gt;
+&lt;li&gt;アドレッサブルな値&lt;/li&gt;
+&lt;li&gt;コンポジットリテラルは例外&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="lt3-自作llm-native-gorm-pluginで実現するai-agentバックテスト基盤構築"&gt;LT3 自作LLM Native GORM Pluginで実現するAI Agentバックテスト基盤構築&lt;/h2&gt;
+&lt;iframe class="speakerdeck-iframe" frameborder="0" src="https://speakerdeck.com/player/70a1bae7b4dc4c5886f57353b8f7a9bc" title="自作LLM Native GORM Pluginで実現する AI Agentバックテスト基盤構築" allowfullscreen="true" style="border: 0px; background: padding-box padding-box rgba(0, 0, 0, 0.1); margin: 0px; padding: 0px; border-radius: 6px; box-shadow: rgba(0, 0, 0, 0.2) 0px 5px 40px; width: 100%; height: auto; aspect-ratio: 560 / 315;" data-ratio="1.7777777777777777"&gt;&lt;/iframe&gt;
+&lt;ul&gt;
+&lt;li&gt;LayerX pon&lt;/li&gt;
+&lt;li&gt;AI申請レビュー
+&lt;ul&gt;
+&lt;li&gt;AI機能をめっちゃつくっている&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;AIAgentのバックテスト
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;バックテスト&lt;/strong&gt;：金融取引戦略やシステムが過去のデータを元にどの程度パフォーマンスを出すか評価するテスト&lt;/li&gt;
+&lt;li&gt;評価捗る&lt;/li&gt;
+&lt;li&gt;提案に使える&lt;/li&gt;
+&lt;li&gt;機能の効果をチェックできる&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;過去データsnowflakeに保存している
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;snowflake&lt;/strong&gt;：クラウドデータウェアハウス。TreasureDataとかと一緒&lt;/li&gt;
+&lt;li&gt;プロシージャで取り出し
+&lt;ul&gt;
+&lt;li&gt;複数の手続きクエリをまとめたもの&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;課題：AI申請レビューはAPIに依存
+&lt;ul&gt;
+&lt;li&gt;APIは最新データに依存&lt;/li&gt;
+&lt;li&gt;snowflakeでの機能差し替えは難しい&lt;/li&gt;
+&lt;li&gt;APIの参照先をsnowflakeに差し替え→クエリビルダーから影響してしまう&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;APIの実装を変更しないでやる→gorm pluginを使う
+&lt;ul&gt;
+&lt;li&gt;任意の処理を差し込める&lt;/li&gt;
+&lt;li&gt;プラグインを作った&lt;/li&gt;
+&lt;li&gt;LLMでSQLを書き換え
+&lt;ul&gt;
+&lt;li&gt;パフォーマンスが必要でないからLLMを利用可能なケース&lt;/li&gt;
+&lt;li&gt;バッチ処理&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;APIでgorm v1/v2が混在
+&lt;ul&gt;
+&lt;li&gt;移行用のパッケージ&lt;/li&gt;
+&lt;li&gt;ゴールデンテストを作成&lt;/li&gt;
+&lt;li&gt;→バックテストできた&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;gorm pluginが手段の選択肢にあると便利&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="lt4-kessokuのdiにおけるgoroutineスケジューリング"&gt;LT4 KessokuのDIにおけるgoroutineスケジューリング&lt;/h2&gt;
+&lt;iframe class="speakerdeck-iframe" frameborder="0" src="https://speakerdeck.com/player/affeef4b70904048b8a450761b706630" title="KessokuのDIにおけるgoroutineスケジューリング / golang.tokyo #41" allowfullscreen="true" style="border: 0px; background: padding-box padding-box rgba(0, 0, 0, 0.1); margin: 0px; padding: 0px; border-radius: 6px; box-shadow: rgba(0, 0, 0, 0.2) 0px 5px 40px; width: 100%; height: auto; aspect-ratio: 560 / 315;" data-ratio="1.7777777777777777"&gt;&lt;/iframe&gt;
+&lt;ul&gt;
+&lt;li&gt;マズリーンさん
+&lt;ul&gt;
+&lt;li&gt;SRE Dena&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;DIツールkessokuの話&lt;/li&gt;
+&lt;li&gt;GoのDI
+&lt;ul&gt;
+&lt;li&gt;DIとは依存を外部から注入する設計パターン&lt;/li&gt;
+&lt;li&gt;ツール・ライブラリで自動化可能
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://github.com/google/wire"&gt;google/wire&lt;/a&gt;
+&lt;ul&gt;
+&lt;li&gt;実行時オーバーヘッドがない&lt;/li&gt;
+&lt;li&gt;コンパイルエラーでミスがわかる&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;リポジトリアーカイブされてしまった&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;課題
+&lt;ul&gt;
+&lt;li&gt;開発体験が悪い
+&lt;ul&gt;
+&lt;li&gt;補完が効かない&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;goroutineが使えない&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;→ライブラリ作成 &lt;a href="https://github.com/mazrean/kessoku"&gt;kessoku&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;wireとほぼ同じ/Buildタグ不要&lt;/li&gt;
+&lt;li&gt;asyncの設定→goroutineで非同期に
+&lt;ul&gt;
+&lt;li&gt;→コールドスタートが高速化&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;goroutineのスケジューリング(本題)
+&lt;ul&gt;
+&lt;li&gt;最小限のgoroutineで非同期にしたい←大変&lt;/li&gt;
+&lt;li&gt;DI→依存関係をグラフ化→トポロジカルソートで一列に並べる(wire)&lt;/li&gt;
+&lt;li&gt;要件
+&lt;ul&gt;
+&lt;li&gt;依存関係のないasyncは別goroutine&lt;/li&gt;
+&lt;li&gt;最小限のgoroutine
+&lt;ul&gt;
+&lt;li&gt;必須ではない&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;asyncなしはwireと同じ&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;やったこと
+&lt;ul&gt;
+&lt;li&gt;goroutineの数を導出
+&lt;ul&gt;
+&lt;li&gt;最大非同期数
+&lt;ul&gt;
+&lt;li&gt;asyncは考慮しないゆるい制約&lt;/li&gt;
+&lt;li&gt;グラフ理論最小パス
+&lt;ul&gt;
+&lt;li&gt;最大マッチング問題&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;実行goroutineを決定
+&lt;ul&gt;
+&lt;li&gt;asyncとasyncそれぞれ優先度で設定&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="lt5-goで時間を操るテスト-synctest"&gt;LT5 Goで時間を“操る”テスト, synctest&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;26新卒&lt;/li&gt;
+&lt;li&gt;LayerXでインターン&lt;/li&gt;
+&lt;li&gt;go1.25で追加されたtesting/synctestについて使ってみた&lt;/li&gt;
+&lt;li&gt;メリット
+&lt;ul&gt;
+&lt;li&gt;goの並行処理は直感的にかける&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;デメリット
+&lt;ul&gt;
+&lt;li&gt;非決定的、time.sleepでCIが遅くなる&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;synctest
+&lt;ul&gt;
+&lt;li&gt;バブルをつくって実行
+&lt;ul&gt;
+&lt;li&gt;Test() 隔離環境で実行&lt;/li&gt;
+&lt;li&gt;Wait() 現在のバブルのすべてのgoroutineがdurably blockedになるまで待機&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;ユースケース
+&lt;ul&gt;
+&lt;li&gt;IOの疑似検証&lt;/li&gt;
+&lt;li&gt;Context timeout&lt;/li&gt;
+&lt;li&gt;TTLキャッシュ&lt;/li&gt;
+&lt;li&gt;並行パイプライン&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="goにおける生成aiによるコード生成のベンチマーク評価入門"&gt;Goにおける生成AIによるコード生成のベンチマーク評価入門&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;どすこい&lt;/li&gt;
+&lt;li&gt;FY24卒&lt;/li&gt;
+&lt;li&gt;武田
+&lt;ul&gt;
+&lt;li&gt;バックエンド開発のWebエンジニア GMOペパボ&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;AIコーディングの精度について
+&lt;ul&gt;
+&lt;li&gt;Goはシンプルだから精度高い？→調べると低いらしい&lt;/li&gt;
+&lt;li&gt;コードの生成の評価って何をしているのか？&lt;/li&gt;
+&lt;li&gt;精度評価は業務と同じといえるのか？
+&lt;ul&gt;
+&lt;li&gt;(定性評価・試行錯誤も大事)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;定量評価のデータセット
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://github.com/openai/human-eval"&gt;HumanEval&lt;/a&gt;
+&lt;ul&gt;
+&lt;li&gt;人間が書いたコード&lt;/li&gt;
+&lt;li&gt;Githubそのままではいけないケースを用意&lt;/li&gt;
+&lt;li&gt;Python&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/FloatAI/humaneval-xl"&gt;HumanEval-XL&lt;/a&gt;
+&lt;ul&gt;
+&lt;li&gt;複数言語の比較&lt;/li&gt;
+&lt;li&gt;LLMで翻訳&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;評価方法
+&lt;ul&gt;
+&lt;li&gt;pass@k
+&lt;ul&gt;
+&lt;li&gt;k=1 一発勝負&lt;/li&gt;
+&lt;li&gt;k=100 100回施行、理論的助言&lt;/li&gt;
+&lt;li&gt;k=5~10 施行した使い心地&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;データセットの入力
+&lt;ul&gt;
+&lt;li&gt;json
+&lt;ul&gt;
+&lt;li&gt;プロンプトなど&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;簡単な問題から、高難易度まで&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;テストケースの例
+&lt;ul&gt;
+&lt;li&gt;残高管理問題
+&lt;ul&gt;
+&lt;li&gt;入力を入れていくときにマイナスになるか&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;範囲偶数問題
+&lt;ul&gt;
+&lt;li&gt;範囲の偶数を返す&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;他の言語に比べGoが低い理由
+&lt;ul&gt;
+&lt;li&gt;正解の為のコードが長くなりやすい→失敗が多い？&lt;/li&gt;
+&lt;li&gt;テストの性質
+&lt;ul&gt;
+&lt;li&gt;テストケースは小規模アルゴリズムパズルで、APIなどGoが得意な分野がテストされてない&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="感想"&gt;感想&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;自前でpluginやライブラリを作る選択肢を持ちたい
+&lt;ul&gt;
+&lt;li&gt;期限が差し迫ったタスクだと、見込みが立ちやすい選択肢取りがち&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;AIのコード生成でGoの精度が高くないの以外だった&lt;/li&gt;
+&lt;/ul&gt;</description></item></channel></rss>
