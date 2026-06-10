@@ -1,5 +1,5 @@
 baseURL: 'https://dyuji.dev/'
-languageCode: 'ja'
+locale: 'ja'
 defaultContentLanguage: "ja"
 hasCJKLanguage: true
 title: 'dyuji.dev'
