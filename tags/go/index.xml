@@ -1,4 +1,14 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>Go on dyuji.dev</title><link>https://dyuji.dev/tags/go/</link><description>Recent content in Go on dyuji.dev</description><image><title>dyuji.dev</title><url>https://dyuji.dev/images/ogp.png</url><link>https://dyuji.dev/images/ogp.png</link></image><generator>Hugo</generator><language>ja</language><lastBuildDate>Thu, 02 Oct 2025 15:15:00 +0900</lastBuildDate><atom:link href="https://dyuji.dev/tags/go/index.xml" rel="self" type="application/rss+xml"/><item><title>Golang Tokyo #41 参加メモ</title><link>https://dyuji.dev/blog/memo/2025_0929_golang.tokyo/</link><pubDate>Thu, 02 Oct 2025 15:15:00 +0900</pubDate><guid>https://dyuji.dev/blog/memo/2025_0929_golang.tokyo/</guid><description>&lt;h1 id="golangtokyo-41"&gt;golang.tokyo #41&lt;/h1&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>Go on dyuji.dev</title><link>https://dyuji.dev/tags/go/</link><description>Recent content in Go on dyuji.dev</description><image><title>dyuji.dev</title><url>https://dyuji.dev/images/ogp.png</url><link>https://dyuji.dev/images/ogp.png</link></image><generator>Hugo</generator><language>ja</language><lastBuildDate>Wed, 05 Aug 2026 15:15:00 +0900</lastBuildDate><atom:link href="https://dyuji.dev/tags/go/index.xml" rel="self" type="application/rss+xml"/><item><title>Golang Tokyo #44 参加メモ</title><link>https://dyuji.dev/blog/memo/2026_0805_golang_tokyo/</link><pubDate>Wed, 05 Aug 2026 15:15:00 +0900</pubDate><guid>https://dyuji.dev/blog/memo/2026_0805_golang_tokyo/</guid><description>&lt;h1 id="golangtokyo-44"&gt;golang.tokyo #44&lt;/h1&gt;
+&lt;ul&gt;
+&lt;li&gt;Goコミュニティの技術談義&lt;/li&gt;
+&lt;li&gt;今回はアンドパッド/GROWTH VERSE主催&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://golangtokyo.connpass.com/event/399472/"&gt;イベントURL&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="1-otel-collector-から学ぶ-plugin-システムの実装"&gt;#1 Otel collector から学ぶ Plugin システムの実装&lt;/h2&gt;
+&lt;iframe src="https://www.docswell.com/slide/ZWRGJ8/embed" allowfullscreen="true" class="docswell-iframe" width="620" height="349" style="border: 1px solid #ccc; display: block; margin: 0px auto; padding: 0px; aspect-ratio: 620/349;"&gt;&lt;/iframe&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;ラクス　竹田さん&lt;/p&gt;</description></item><item><title>Golang Tokyo #41 参加メモ</title><link>https://dyuji.dev/blog/memo/2025_0929_golang.tokyo/</link><pubDate>Thu, 02 Oct 2025 15:15:00 +0900</pubDate><guid>https://dyuji.dev/blog/memo/2025_0929_golang.tokyo/</guid><description>&lt;h1 id="golangtokyo-41"&gt;golang.tokyo #41&lt;/h1&gt;
 &lt;ul&gt;
 &lt;li&gt;Goコミュニティの技術談義&lt;/li&gt;
 &lt;li&gt;今回はGMOベパポ主催&lt;/li&gt;
